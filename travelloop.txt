@@ -1,0 +1,466 @@
+import { useState } from "react"
+
+export default function App() {
+  const [selectedTrip, setSelectedTrip] = useState(null)
+  const [selectedDay, setSelectedDay] = useState(null)
+  const [darkMode, setDarkMode] = useState(false)
+
+  const trips = [
+    {
+      city: "Paris",
+      days: "4 Days",
+      budget: "₹45,000",
+      mood: "Romantic",
+      image:
+        "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      city: "Tokyo",
+      days: "6 Days",
+      budget: "₹82,000",
+      mood: "Adventure",
+      image:
+        "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      city: "Dubai",
+      days: "3 Days",
+      budget: "₹35,000",
+      mood: "Luxury",
+      image:
+        "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      city: "Bali",
+      days: "5 Days",
+      budget: "₹60,000",
+      mood: "Beach",
+      image:
+        "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      city: "Singapore",
+      days: "4 Days",
+      budget: "₹75,000",
+      mood: "Family",
+      image:
+        "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      city: "London",
+      days: "6 Days",
+      budget: "₹95,000",
+      mood: "City",
+      image:
+        "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1200&auto=format&fit=crop",
+    },
+  ]
+
+  const plans = {
+    Paris: {
+      1: [
+        "08:00 AM - French Breakfast Cafe",
+        "11:00 AM - Eiffel Tower Visit",
+        "02:00 PM - Seine River Cruise",
+        "05:00 PM - Louvre Museum",
+        "08:00 PM - Paris Night Photography",
+      ],
+      2: [
+        "08:00 AM - Bakery Visit",
+        "11:00 AM - Disneyland Paris",
+        "02:00 PM - Shopping Streets",
+        "05:00 PM - Cafe Tour",
+        "08:00 PM - Light Show",
+      ],
+      3: [
+        "08:00 AM - Palace Visit",
+        "11:00 AM - Fashion Street",
+        "02:00 PM - River Walk",
+        "05:00 PM - Food Tour",
+        "08:00 PM - Boat Dinner",
+      ],
+      4: [
+        "08:00 AM - Coffee Shop",
+        "11:00 AM - Local Market",
+        "02:00 PM - Museum Tour",
+        "05:00 PM - Shopping",
+        "08:00 PM - Final Night Show",
+      ],
+    },
+    Tokyo: {
+      1: [
+        "08:00 AM - Sushi Breakfast",
+        "11:00 AM - Shibuya Crossing",
+        "02:00 PM - Anime Street",
+        "05:00 PM - Tokyo Tower",
+        "08:00 PM - Night Market",
+      ],
+      2: [
+        "08:00 AM - Temple Visit",
+        "11:00 AM - Mount Fuji Tour",
+        "02:00 PM - Lake View",
+        "05:00 PM - Shopping",
+        "08:00 PM - Japanese Dinner",
+      ],
+    },
+  }
+
+  const activities = [
+    {
+      title: "Sky Diving",
+      location: "Dubai",
+      time: "3 Hours",
+      image:
+        "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      title: "Beach Party",
+      location: "Bali",
+      time: "5 Hours",
+      image:
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      title: "Mountain Hiking",
+      location: "Switzerland",
+      time: "6 Hours",
+      image:
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1200&auto=format&fit=crop",
+    },
+  ]
+
+  const checklist = [
+    "Passport",
+    "Tickets",
+    "Power Bank",
+    "Camera",
+    "Jackets",
+    "Shoes",
+  ]
+
+  return (
+    <div className={darkMode ? "min-h-screen bg-black text-white" : "min-h-screen bg-gray-100 text-black"}>
+      <nav className="bg-black text-white px-8 py-5 flex justify-between items-center sticky top-0 z-50 shadow-xl">
+        <h1 className="text-3xl font-bold">Traveloop AI</h1>
+
+        <div className="flex gap-5 items-center">
+          <button
+            onClick={() => window.scrollTo({ top: 700, behavior: "smooth" })}
+          >
+            Explore Trips
+          </button>
+
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="bg-white text-black px-4 py-2 rounded-xl"
+          >
+            {darkMode ? "Light" : "Dark"}
+          </button>
+        </div>
+      </nav>
+
+      <section
+        className="h-[90vh] bg-cover bg-center flex items-center justify-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop')",
+        }}
+      >
+        <div className="bg-black/60 p-10 rounded-3xl text-center text-white max-w-4xl mx-5">
+          <h1 className="text-6xl font-bold mb-6">
+            Plan Your Dream Journey
+          </h1>
+
+          <p className="text-xl mb-8 leading-8">
+            AI powered travel planning platform with smart itineraries, budget analytics and live travel experiences.
+          </p>
+
+          <div className="flex gap-5 justify-center flex-wrap">
+            <button
+              onClick={() => window.scrollTo({ top: 700, behavior: "smooth" })}
+              className="bg-blue-600 px-8 py-4 rounded-2xl text-lg"
+            >
+              Start Planning
+            </button>
+
+            <button
+              onClick={() => window.scrollTo({ top: 700, behavior: "smooth" })}
+              className="bg-white text-black px-8 py-4 rounded-2xl text-lg"
+            >
+              Explore Trips
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-8 py-20 bg-white">
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-bold mb-4">Popular Trips</h2>
+          <p className="text-gray-500 text-lg">
+            Explore trending destinations around the world
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {trips.map((trip, index) => (
+            <div
+              key={index}
+              className="bg-gray-100 rounded-3xl overflow-hidden shadow-xl hover:scale-105 transition-all"
+            >
+              <img
+                src={trip.image}
+                alt={trip.city}
+                className="h-64 w-full object-cover"
+              />
+
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-3xl font-bold">{trip.city}</h3>
+                  <span className="bg-black text-white px-3 py-1 rounded-full text-sm">
+                    {trip.mood}
+                  </span>
+                </div>
+
+                <div className="flex justify-between mb-6 text-gray-600">
+                  <span>{trip.days}</span>
+                  <span>{trip.budget}</span>
+                </div>
+
+                <button
+                  onClick={() => {
+                    setSelectedTrip(trip.city)
+                    setSelectedDay(null)
+                  }}
+                  className="w-full bg-black text-white py-3 rounded-2xl hover:bg-blue-600 transition-all"
+                >
+                  View Itinerary
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-8 py-20 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 className="text-5xl font-bold mb-6">
+              AI Trip Planner
+            </h2>
+
+            <p className="text-xl leading-8 mb-8">
+              Generate intelligent travel plans, hotel suggestions, budget optimization and smart packing lists.
+            </p>
+
+            <div className="space-y-4">
+              <div className="bg-white text-black p-5 rounded-2xl">
+                ✨ Romantic Paris plan under ₹50,000 generated
+              </div>
+
+              <div className="bg-white text-black p-5 rounded-2xl">
+                🌦️ Rain alert added for Day 2
+              </div>
+
+              <div className="bg-white text-black p-5 rounded-2xl">
+                💰 Budget optimized by 18%
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white text-black rounded-3xl p-8 shadow-2xl">
+            <h3 className="text-3xl font-bold mb-6">
+              AI Travel Chatbot
+            </h3>
+
+            <div className="bg-gray-100 p-5 rounded-2xl mb-4">
+              Hello 👋 I can plan your dream trip.
+            </div>
+
+            <div className="bg-gray-100 p-5 rounded-2xl mb-4">
+              Ask me about flights, hotels and activities.
+            </div>
+
+            <input
+              type="text"
+              placeholder="Ask AI about your trip"
+              className="border w-full p-4 rounded-2xl"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="px-8 py-20 bg-gray-100">
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-bold mb-4">Top Activities</h2>
+          <p className="text-gray-500 text-lg">
+            Explore premium travel experiences
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {activities.map((activity, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-3xl overflow-hidden shadow-xl hover:scale-105 transition-all"
+            >
+              <img
+                src={activity.image}
+                alt={activity.title}
+                className="h-64 w-full object-cover"
+              />
+
+              <div className="p-6">
+                <h3 className="text-3xl font-bold mb-3">
+                  {activity.title}
+                </h3>
+
+                <div className="flex justify-between text-gray-600 mb-5">
+                  <span>{activity.location}</span>
+                  <span>{activity.time}</span>
+                </div>
+
+                <button className="w-full bg-black text-white py-3 rounded-2xl">
+                  Add Activity
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-8 py-20 bg-black text-white">
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-bold mb-4">
+            Smart Budget Analytics
+          </h2>
+          <p className="text-gray-400 text-lg">
+            AI powered expense management system
+          </p>
+        </div>
+
+        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+          <div className="bg-gray-900 p-8 rounded-3xl">
+            <h3 className="text-3xl font-bold mb-4">Hotels</h3>
+            <p className="text-5xl font-bold text-blue-400">₹25K</p>
+          </div>
+
+          <div className="bg-gray-900 p-8 rounded-3xl">
+            <h3 className="text-3xl font-bold mb-4">Flights</h3>
+            <p className="text-5xl font-bold text-green-400">₹35K</p>
+          </div>
+
+          <div className="bg-gray-900 p-8 rounded-3xl">
+            <h3 className="text-3xl font-bold mb-4">Activities</h3>
+            <p className="text-5xl font-bold text-yellow-400">₹15K</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-8 py-20 bg-white">
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-bold mb-4">Smart Itinerary Timeline</h2>
+          <p className="text-gray-500 text-lg">
+            AI generated travel flow with timeline tracking
+          </p>
+        </div>
+
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-8 rounded-3xl shadow-2xl">
+            <h3 className="text-3xl font-bold mb-4">Day 1 - Paris</h3>
+            <div className="space-y-3 text-lg">
+              <p>08:00 AM - Breakfast Cafe</p>
+              <p>11:00 AM - Eiffel Tower</p>
+              <p>02:00 PM - Seine Cruise</p>
+              <p>05:00 PM - Louvre Museum</p>
+              <p>08:00 PM - Night Photography</p>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-r from-pink-600 to-purple-700 text-white p-8 rounded-3xl shadow-2xl">
+            <h3 className="text-3xl font-bold mb-4">Day 2 - Tokyo</h3>
+            <div className="space-y-3 text-lg">
+              <p>08:00 AM - Sushi Breakfast</p>
+              <p>11:00 AM - Shibuya Crossing</p>
+              <p>02:00 PM - Anime Street</p>
+              <p>05:00 PM - Tokyo Tower</p>
+              <p>08:00 PM - Night Market</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-8 py-20 bg-white">
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-bold mb-4">Packing Checklist</h2>
+          <p className="text-gray-500 text-lg">
+            Smart travel essentials manager
+          </p>
+        </div>
+
+        <div className="max-w-3xl mx-auto bg-gray-100 p-10 rounded-3xl shadow-xl">
+          <div className="space-y-4">
+            {checklist.map((item, index) => (
+              <div
+                key={index}
+                className="bg-white p-5 rounded-2xl flex items-center gap-4"
+              >
+                <input type="checkbox" className="w-5 h-5" />
+                <span className="text-lg font-medium">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {selectedTrip && (
+        <section className="fixed top-0 right-0 w-full md:w-[40%] h-screen bg-black text-white overflow-y-auto shadow-2xl z-50 p-8">
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-4xl font-bold">{selectedTrip} Plan</h2>
+
+            <button
+              onClick={() => {
+                setSelectedTrip(null)
+                setSelectedDay(null)
+              }}
+              className="bg-white text-black px-5 py-2 rounded-xl"
+            >
+              Close
+            </button>
+          </div>
+
+          <div className="space-y-5">
+            {[1, 2, 3, 4].map((day) => (
+              <div
+                key={day}
+                onClick={() => setSelectedDay(day)}
+                className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-3xl cursor-pointer hover:scale-105 transition-all"
+              >
+                <h3 className="text-3xl font-bold mb-2">Day {day}</h3>
+                <p>Click to view 3-hour detailed travel plan</p>
+              </div>
+            ))}
+          </div>
+
+          {selectedDay && plans[selectedTrip]?.[selectedDay] && (
+            <div className="mt-10 bg-white text-black rounded-3xl p-6">
+              <h3 className="text-3xl font-bold mb-6">
+                Day {selectedDay} Detailed Plan
+              </h3>
+
+              <div className="space-y-4">
+                {plans[selectedTrip][selectedDay].map((item, index) => (
+                  <div
+                    key={index}
+                    className="bg-gray-100 p-4 rounded-2xl text-lg"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+    </div>
+  )
+}
